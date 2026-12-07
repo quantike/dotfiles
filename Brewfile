@@ -152,10 +152,6 @@ brew "xcodegen"
 brew "zola"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Fish-like fast/unobtrusive autosuggestions for zsh
-brew "zsh-autosuggestions"
-# Fish shell like syntax highlighting for zsh
-brew "zsh-syntax-highlighting"
 # A database toolkit
 brew "ariga/tap/atlas", trusted: true
 # The best way of working with Protocol Buffers.
