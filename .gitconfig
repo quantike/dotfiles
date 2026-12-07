@@ -1,8 +1,6 @@
 # Shared git config. Per-machine identity lives in gitconfig-work and
 # gitconfig-personal; bootstrap.sh symlinks one to ~/.gitconfig.identity.
 
-[oh-my-zsh]
-
 [alias]
 	cc = "!f() {\nlocal _type=\"$1\"; shift\nlocal _scope _attention _message\nwhile [ $# -ne 0 ]; do\ncase $1 in\n  -s | --scope )\n    if [ -z $2 ]; then\n      echo \"Missing scope!\"\n      return 1\n    fi\n    _scope=\"$2\"\n    shift 2\n    ;;\n  -a | --attention )\n    _attention=\"!\"\n    shift 1\n    ;;\n  * )\n    _message=\"${_message} $1\"\n    shift 1\n    ;;\nesac\ndone\ngit commit -m \"${_type}${_scope:+(${_scope})}${_attention}:${_message}\"\n}; f"
 	skip = "!f() { git commit -m \"skip: $*\"; }; f"
@@ -32,14 +30,12 @@
 
 [credential "https://github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 
 # Per-machine identity, symlinked by bootstrap.sh to gitconfig-work or
 # gitconfig-personal. Kept last so identity settings load after everything else.
 [include]
 	path = ~/.gitconfig.identity
-[safe]
-	directory = /Users/ike/.runner-work/perfect/perfect

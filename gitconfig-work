@@ -1,3 +1,7 @@
 [user]
 	name = ike-grl
 	email = ike.chasse@getreallabs.com
+
+# Local CI runner checkout, work machines only
+[safe]
+	directory = ~/.runner-work/perfect/perfect

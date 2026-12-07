@@ -19,7 +19,7 @@
       "browse": {
         "type": "local",
         "command": [
-          "/Users/ike/.local/bin/browse",
+          "{env:HOME}/.local/bin/browse",
           "mcp"
         ],
         "environment": {
