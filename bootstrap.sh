@@ -76,7 +76,6 @@ fi
 step "Linking configs"
 LINKS=(
 	"$HOME/.gitconfig:.gitconfig"
-	"$HOME/.tmux.conf:tmux.conf"
 	"$HOME/.config/starship.toml:starship.toml"
 	"$HOME/.config/atuin:atuin"
 	"$HOME/.config/bottom:bottom"
@@ -85,8 +84,8 @@ LINKS=(
 	"$HOME/.config/ghostty:ghostty"
 	"$HOME/.config/htop:htop"
 	"$HOME/.config/k9s:k9s"
-	"$HOME/.config/neofetch:neofetch"
 	"$HOME/.config/nvim:nvim"
+	"$HOME/.config/rex:rex"
 	"$HOME/.config/opencode:opencode"
 )
 for entry in "${LINKS[@]}"; do

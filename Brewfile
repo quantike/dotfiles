@@ -97,8 +97,6 @@ brew "minisign"
 brew "mpv"
 # Lightweight cloud messaging system
 brew "nats-server"
-# Fast, highly customisable system info script
-brew "neofetch"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Swiss-army knife of markup format conversion
@@ -131,8 +129,6 @@ brew "starship"
 brew "tf-summarize"
 # Programmatically correct mistyped console commands
 brew "thefuck"
-# Terminal multiplexer
-brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Your favorite rust -> wasm workflow tool!

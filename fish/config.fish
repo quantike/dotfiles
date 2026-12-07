@@ -1,7 +1,7 @@
 # Main fish configuration
 # Symlinked into ~/.config/fish by bootstrap.sh
 
-# Homebrew (login shells; terminals and tmux start login shells by default)
+# Homebrew (login shells; terminals start login shells by default)
 if status is-login
     brew shellenv | source
 end

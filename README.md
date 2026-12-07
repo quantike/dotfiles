@@ -28,8 +28,8 @@ bash ~/.dotfiles/bootstrap.sh
 The script is idempotent; run it again any time. It:
 
 - installs Homebrew if missing and appends its shellenv to `~/.zprofile` once
-- symlinks `~/.gitconfig`, `~/.tmux.conf`, `~/.config/starship.toml`, and every
-  config dir in `LINKS` in `bootstrap.sh` into place (backing up anything it replaces)
+- symlinks `~/.gitconfig`, `~/.config/starship.toml`, and every config dir in
+  `LINKS` in `bootstrap.sh` into place (backing up anything it replaces)
 - installs everything in the Brewfile
 - makes fish the default login shell (asks for your sudo password once)
 - installs the Fisher plugins listed in `fish/fish_plugins`
@@ -49,6 +49,11 @@ DOTFILES_DRY_RUN=1 bash ~/.dotfiles/bootstrap.sh
 ```
 
 macOS only: the script and configs assume Homebrew paths and macOS tooling.
+
+## Manual installs (no brew cask)
+
+- [Rex](https://rex.superlogical.app): terminal; config tracked in `rex/`
+- atuin and uv are installed by the bootstrap script itself
 
 ## Neovim
 
