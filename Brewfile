@@ -107,8 +107,8 @@ brew "pandoc"
 brew "postgresql@14", link: false
 # Object-relational database system
 brew "postgresql@16", restart_service: :changed, link: true
-# Framework for managing multi-language pre-commit hooks
-brew "pre-commit"
+# Fast Git hook manager written in Rust, drop-in alternative to pre-commit
+brew "prek"
 # Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
 brew "prettier"
 # Protocol buffers (Google's data interchange format)
