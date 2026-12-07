@@ -17,5 +17,5 @@ fi
 
 # Update Brewfile with any new packages
 echo "Updating Brewfile..."
-brew bundle dump --force --file "$BREWFILE" --describe
+brew bundle dump --force --file "$BREWFILE"
 echo "Brewfile updated"

@@ -1,4 +1,6 @@
 **/__pycache__/**
+.DS_Store
+*.backup
 .env
 atuin-receipt.json
 fish/fish_variables
