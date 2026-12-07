@@ -1,15 +1,10 @@
 # dotfiles
 
-Ike's dotfiles.
+Ike's macOS dotfiles. fish + starship, managed with plain symlinks.
 
-## Getting started
+## New machine setup
 
-```sh
-# clone to ~/.dotfiles repo
-git clone https://github.com/quantike/dotfiles ~/.dotfiles
-```
-
-The remote uses the SSH host alias `github-quantike`, so add it to `~/.ssh/config` first:
+1. Add your SSH key and the `github-quantike` host alias to `~/.ssh/config`:
 
 ```
 Host github-quantike
@@ -18,25 +13,47 @@ Host github-quantike
     IdentityFile ~/.ssh/<your-key>
 ```
 
-Then run the bootstrap script, which will need to be run more than once because I suck at bash.
+2. Clone:
 
 ```sh
-sh bootstrap.sh
+git clone git@github-quantike:quantike/dotfiles.git ~/.dotfiles
 ```
 
-> Keep an eye out for input prompts. The script asks for a git identity
-> (`work` or `personal`) and symlinks `~/.gitconfig.identity` to the matching
-> `gitconfig-*` file. Preselect it for unattended runs with
-> `DOTFILES_IDENTITY=work sh bootstrap.sh`.
+3. Run the bootstrap:
 
-The bootstrap script symlinks `~/.zshrc`, `~/.tmux.conf`, `~/.gitconfig`, the
-files in `zsh/`, and every tracked config in `CONFIG_DIRS` (atuin, bottom,
-direnv, ghostty, htop, k9s, neofetch, nvim, thefuck, opencode) into `~/.config`.
+```sh
+bash ~/.dotfiles/bootstrap.sh
+```
 
-## Setting up Neovim
+The script is idempotent; run it again any time. It:
 
-`bootstrap.sh` already symlinks `~/.config/nvim` into this repo. When you first
-run `nvim` it should bootstrap lazy.nvim install and set up everything.
+- installs Homebrew if missing and appends its shellenv to `~/.zprofile` once
+- symlinks `~/.gitconfig`, `~/.tmux.conf`, `~/.config/starship.toml`, and every
+  config dir in `LINKS` in `bootstrap.sh` into place (backing up anything it replaces)
+- installs everything in the Brewfile
+- makes fish the default login shell (asks for your sudo password once)
+- installs the Fisher plugins listed in `fish/fish_plugins`
+- installs atuin and uv if they are missing
+
+Two prompts: the sudo password, and the git identity (`work` or `personal`).
+Preselect the identity for unattended runs:
+
+```sh
+DOTFILES_IDENTITY=work bash ~/.dotfiles/bootstrap.sh
+```
+
+Preview every action without changing anything:
+
+```sh
+DOTFILES_DRY_RUN=1 bash ~/.dotfiles/bootstrap.sh
+```
+
+macOS only: the script and configs assume Homebrew paths and macOS tooling.
+
+## Neovim
+
+`~/.config/nvim` is symlinked into this repo. The first `nvim` run bootstraps
+lazy.nvim and installs plugins from `nvim/lua/plugins/`.
 
 ## Syncing changes back
 
@@ -46,6 +63,13 @@ After installing or removing tools, refresh the Brewfile and commit it:
 sh scripts/brew-sync.sh
 ```
 
-## Developing
+The pre-commit hook (see below) also re-dumps the Brewfile on every commit.
 
-I use `prek` so be sure to install it first. Then use `prek install` to use the pre-commit hooks.
+## Committing
+
+Commits run through [prek](https://github.com/j178/prek), a fast
+pre-commit reimplementation. Install it, then enable the hooks:
+
+```sh
+prek install
+```
