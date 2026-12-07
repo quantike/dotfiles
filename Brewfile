@@ -14,6 +14,8 @@ brew "bash"
 brew "bat"
 # Yet another cross-platform graphical process/system monitor
 brew "bottom"
+# Cargo plugin for linting your dependencies
+brew "cargo-deny"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
 # Programming language designed for robustness, optimality, and clarity
@@ -40,6 +42,8 @@ brew "duckdb"
 brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
 # Stack trace visualizer
 brew "flamegraph"
 # Serialization library for C++, supporting Java, C#, and Go
@@ -78,6 +82,8 @@ brew "just"
 brew "k9s"
 # Implementation of the file(1) command
 brew "libmagic"
+# Count lines of code quickly
+brew "loc"
 # Package manager for the Lua programming language
 brew "luarocks"
 # Mac App Store command-line interface
@@ -120,6 +126,8 @@ brew "scc"
 brew "shfmt"
 # SQL linter and auto-formatter for Humans
 brew "sqlfluff"
+# Cross-shell prompt for astronauts
+brew "starship"
 # CLI to print the summary of the terraform plan
 brew "tf-summarize"
 # Programmatically correct mistyped console commands
@@ -128,6 +136,8 @@ brew "thefuck"
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Your favorite rust -> wasm workflow tool!
+brew "wasm-pack"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Command-line client for WebSockets
@@ -140,6 +150,8 @@ brew "wrk"
 brew "xcodegen"
 # Fast static site generator in a single binary with everything built-in
 brew "zola"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
@@ -158,7 +170,9 @@ cask "1password-cli"
 cask "basictex"
 # Developer platform
 cask "dotnet-sdk"
+# Monospaced companion to Fira Sans for source code
 cask "font-fira-mono"
+# Fira patched with Nerd Fonts developer icons
 cask "font-fira-mono-nerd-font"
 # Local voice dictation
 cask "anomalyco/tap/hex", trusted: true
@@ -186,6 +200,7 @@ cargo "cargo-deny"
 cargo "cargo-machete"
 cargo "cargo-msrv"
 cargo "cargo-nextest"
+cargo "cargo-shear"
 cargo "cargo-tarpaulin"
 cargo "cargo-udeps"
 cargo "cdl"
@@ -195,6 +210,7 @@ cargo "rustfilt"
 cargo "sqlx-cli"
 cargo "tansu"
 cargo "tools", source: "https://github.com/DataDog/libdatadog"
+cargo "typos-cli"
 cargo "ulid-cli"
 cargo "worker-build"
 cargo "zellij"
