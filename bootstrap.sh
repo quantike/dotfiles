@@ -27,7 +27,7 @@ run() {
 link() {
 	local source="$1" target="$2"
 	if [ ! -e "$source" ]; then
-		echo "    ⚠️  missing $source, skipping"
+		echo "    [WARN] missing $source, skipping"
 		return
 	fi
 	if [ "$(readlink "$target" 2>/dev/null)" = "$source" ]; then
@@ -66,7 +66,7 @@ if [ -z "$BREW_BIN" ]; then
 	done
 fi
 if [ -z "$BREW_BIN" ]; then
-	echo "‼️ Error: Homebrew not found after install."
+	echo "[ERROR] Homebrew not found after install." >&2
 	exit 1
 fi
 eval "$("$BREW_BIN" shellenv)"
@@ -100,7 +100,7 @@ for entry in "${LINKS[@]}"; do
 done
 
 if ! grep -q "Host github-quantike" "$HOME/.ssh/config" 2>/dev/null; then
-	echo "⚠️  No 'github-quantike' host in ~/.ssh/config; git push will fail until you add it (see README)."
+	echo "[WARN] No 'github-quantike' host in ~/.ssh/config; git push will fail until you add it (see README)."
 fi
 
 # Git identity
@@ -108,13 +108,16 @@ step "Git identity"
 case "${DOTFILES_IDENTITY:-}" in
 	work | personal) IDENTITY="$DOTFILES_IDENTITY" ;;
 	*)
-		read -r -p "    Which git identity for this machine? [work/personal] " IDENTITY
+		if ! read -r -p "    Which git identity for this machine? [work/personal] " IDENTITY; then
+			echo "[ERROR] No identity entered; rerun with DOTFILES_IDENTITY=work or personal." >&2
+			exit 1
+		fi
 		;;
 esac
 case "$IDENTITY" in
 	work | personal) ;;
 	*)
-		echo "‼️ Identity must be 'work' or 'personal' (got: ${IDENTITY:-empty})."
+		echo "[ERROR] Identity must be 'work' or 'personal' (got: ${IDENTITY:-empty})." >&2
 		exit 1
 		;;
 esac
@@ -133,7 +136,7 @@ if [ ! -x "$FISH_BIN" ]; then
 		echo "    [dry-run] fish is not installed yet; the Brewfile step would install"
 		echo "    [dry-run] it, then /etc/shells, chsh, and Fisher setup would run"
 	else
-		echo "‼️ Error: fish not found at $FISH_BIN; did the Brewfile install run?"
+		echo "[ERROR] fish not found at $FISH_BIN; did the Brewfile install run?" >&2
 		exit 1
 	fi
 fi
