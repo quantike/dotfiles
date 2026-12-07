@@ -1,0 +1,61 @@
+# Starship prompt
+# Layout mirrors the old half-life zsh prompt: user in path on branch λ
+# Colors are Gruvbox to match the Ghostty theme and fzf settings.
+
+add_newline = false
+
+format = "$username$directory$git_branch$git_status$custom$character"
+
+[character]
+success_symbol = "[λ](bold #fe8019) "
+error_symbol = "[λ](bold #cc241d) "
+
+[username]
+show_always = true
+style_user = "#d3869b"
+style_root = "#cc241d"
+format = "[$user]($style) in "
+
+[directory]
+style = "#b8bb26"
+truncation_length = 10
+truncate_to_repo = false
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = ""
+style = "#8ec07c"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "#ebdbb2"
+format = "([$all_status$ahead_behind]($style) )"
+modified = "[●](#fe8019)"
+staged = "[●](#b8bb26)"
+untracked = "[●](#fb4934)"
+deleted = "[✘](#fe8019)"
+renamed = "[»](#b8bb26)"
+conflicted = "[⚠](#fe8019)"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕${count}"
+
+# Virtualenv indicator, like omz's virtualenv_prompt_info
+[python]
+disabled = true
+
+[custom.venv]
+command = "basename \"$VIRTUAL_ENV\""
+when = "test -n \"$VIRTUAL_ENV\""
+format = "with [$output](#fb4934) "
+shell = ["sh"]
+
+# Active AWS environment, replaces the old aws_env_prompt function
+[aws]
+disabled = true
+
+[custom.env_name]
+command = "echo \"$ENV_NAME\""
+when = "test -n \"$ENV_NAME\""
+format = "as [$output](#d7005f) "
+shell = ["sh"]

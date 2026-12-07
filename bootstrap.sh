@@ -111,6 +111,20 @@ fi
 echo "→ Creating symlink: $TARGET_TMUX → $DOTFILES_TMUX"
 ln -fs "$DOTFILES_TMUX" "$TARGET_TMUX"
 
+# Symlink the starship prompt config
+DOTFILES_STARSHIP="$HOME/.dotfiles/starship.toml"
+TARGET_STARSHIP="$HOME/.config/starship.toml"
+
+mkdir -p "$HOME/.config"
+
+if [ -e "$TARGET_STARSHIP" ] && [ ! -L "$TARGET_STARSHIP" ]; then
+	echo "→ Backing up existing ~/.config/starship.toml to ~/.config/starship.toml.backup"
+	mv "$TARGET_STARSHIP" "$TARGET_STARSHIP.backup"
+fi
+
+echo "→ Creating symlink: $TARGET_STARSHIP → $DOTFILES_STARSHIP"
+ln -fs "$DOTFILES_STARSHIP" "$TARGET_STARSHIP"
+
 # Symlink ZSH custom files into $ZSH_CUSTOM
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 for f in "$HOME/.dotfiles/zsh/"*.zsh; do
@@ -120,7 +134,7 @@ for f in "$HOME/.dotfiles/zsh/"*.zsh; do
 done
 
 # Symlink every tracked app config dir into ~/.config
-CONFIG_DIRS=(atuin bottom direnv ghostty htop k9s neofetch nvim thefuck opencode)
+CONFIG_DIRS=(atuin bottom direnv fish ghostty htop k9s neofetch nvim thefuck opencode)
 mkdir -p "$HOME/.config"
 for dir in "${CONFIG_DIRS[@]}"; do
 	source="$HOME/.dotfiles/$dir"
@@ -150,6 +164,30 @@ else
 	echo "⚠️  Warning: No Brewfile found at $BREWFILE. Skipping brew bundle."
 fi
 
+# Make fish the default login shell
+FISH_BIN="$("$BREW_BIN" --prefix)/bin/fish"
+if [ ! -x "$FISH_BIN" ]; then
+	echo "‼️ Error: fish not found at $FISH_BIN."
+	exit 1
+fi
+
+if ! grep -qxF "$FISH_BIN" /etc/shells; then
+	echo "→ Adding $FISH_BIN to /etc/shells (may ask for your password)"
+	echo "$FISH_BIN" | sudo tee -a /etc/shells >/dev/null
+fi
+
+if [ "$SHELL" != "$FISH_BIN" ]; then
+	echo "→ Setting fish as the default login shell"
+	chsh -s "$FISH_BIN"
+fi
+
+# Fisher (fish plugin manager) and omz-style git aliases
+if ! "$FISH_BIN" -c "functions -q fisher" 2>/dev/null; then
+	echo "→ Installing Fisher (fish plugin manager)…"
+	curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | "$FISH_BIN"
+fi
+"$FISH_BIN" -c "fisher install jorgebucaran/fisher jhillyerd/plugin-git"
+
 # Create a projects directories
 echo "→ Ensuring ~/Developer exists…"
 mkdir -p "$HOME/Developer"
@@ -172,11 +210,8 @@ else
 	echo "→ uv already installed, skipping."
 fi
 
-# Run this last to source ZSH changes and reload the shell
-echo "→ Sourcing ~/.zshrc"
-# We use `exec "$SHELL"` at the end so that the rest of the script’s environment
-# isn’t inadvertently changed in the parent shell. But if you really want to
-# source here:
-source "$HOME/.zshrc"
+# Run this last: hand the session over to fish so the new prompt loads
+echo "→ Launching fish"
+exec "$FISH_BIN"
 
 echo "✅  Bootstrap complete!"
