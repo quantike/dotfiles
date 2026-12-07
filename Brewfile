@@ -1,9 +1,8 @@
 tap "anomalyco/tap"
 tap "ariga/tap"
 tap "bufbuild/buf"
-tap "hashicorp/tap"
-tap "modem-dev/tap"
-tap "nats-io/nats-tools"
+tap "hashicorp/tap", trusted: true
+tap "nats-io/nats-tools", trusted: true
 tap "s2-streamstore/s2"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
@@ -17,20 +16,10 @@ brew "bottom"
 brew "cargo-deny"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
-# Programming language designed for robustness, optimality, and clarity
-brew "zig"
-# Compile Cargo project with zig as linker
-brew "cargo-zigbuild"
 # Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
 brew "clang-format"
-# Cloudflare Tunnel client (formerly Argo Tunnel)
-brew "cloudflared"
-# Cross-platform make
-brew "cmake"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# Tool for interacting with remote images and registries
-brew "crane"
 # Diff that understands syntax
 brew "difftastic"
 # Load/unload environment variables based on $PWD
@@ -45,10 +34,6 @@ brew "fastfetch"
 brew "fd"
 # User-friendly command-line shell for UNIX-like operating systems
 brew "fish"
-# Stack trace visualizer
-brew "flamegraph"
-# Serialization library for C++, supporting Java, C#, and Go
-brew "flatbuffers"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -61,8 +46,6 @@ brew "git-lfs"
 brew "gnuplot"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# GitHub Markdown previewer
-brew "grip"
 # Like cURL, but for gRPC
 brew "grpcurl"
 # Development framework for multimedia applications
@@ -85,14 +68,8 @@ brew "k9s"
 brew "libmagic"
 # Count lines of code quickly
 brew "loc"
-# Package manager for the Lua programming language
-brew "luarocks"
 # Mac App Store command-line interface
 brew "mas"
-# Small build system for use with gyp or CMake
-brew "ninja"
-# Fast and user friendly build system
-brew "meson"
 # Sign files & verify signatures. Works with signify in OpenBSD
 brew "minisign"
 # Media player based on MPlayer and mplayer2
@@ -103,8 +80,6 @@ brew "nats-server"
 brew "neovim"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
-# Object-relational database system
-brew "postgresql@14", link: false
 # Object-relational database system
 brew "postgresql@16", restart_service: :changed, link: true
 # Fast Git hook manager written in Rust, drop-in alternative to pre-commit
@@ -117,8 +92,6 @@ brew "protobuf"
 brew "pv"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# CLI sampling profiler
-brew "samply"
 # Fast and accurate code counter with complexity and COCOMO estimates
 brew "scc"
 # Autoformat shell script source code
@@ -127,14 +100,10 @@ brew "shfmt"
 brew "sqlfluff"
 # Cross-shell prompt for astronauts
 brew "starship"
-# CLI to print the summary of the terraform plan
-brew "tf-summarize"
 # Programmatically correct mistyped console commands
 brew "thefuck"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
-# Your favorite rust -> wasm workflow tool!
-brew "wasm-pack"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Command-line client for WebSockets
@@ -143,8 +112,8 @@ brew "websocat"
 brew "wget"
 # HTTP benchmarking tool
 brew "wrk"
-# Generate your Xcode project from a spec file and your folder structure
-brew "xcodegen"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
 # Fast static site generator in a single binary with everything built-in
 brew "zola"
 # Shell extension to navigate your filesystem faster
@@ -155,6 +124,10 @@ brew "ariga/tap/atlas", trusted: true
 brew "bufbuild/buf/buf", trusted: true
 # Packer
 brew "hashicorp/tap/packer", trusted: true
+# Terraform
+brew "hashicorp/tap/terraform"
+# NATS utility
+brew "nats-io/nats-tools/nats"
 # CLI for S2
 brew "s2-streamstore/s2/s2", trusted: true
 # Command-line interface for 1Password
@@ -192,20 +165,14 @@ cargo "cargo-audit"
 cargo "cargo-deny"
 cargo "cargo-machete"
 cargo "cargo-msrv"
-cargo "cargo-nextest"
-cargo "cargo-shear"
 cargo "cargo-tarpaulin"
 cargo "cargo-udeps"
 cargo "cdl"
 cargo "mart"
 cargo "reporeport"
-cargo "rustfilt"
 cargo "sqlx-cli"
 cargo "tansu"
-cargo "tools", source: "https://github.com/DataDog/libdatadog"
-cargo "typos-cli"
 cargo "ulid-cli"
-cargo "worker-build"
 cargo "zellij"
 cargo "zoxide"
 uv "absurdctl"
@@ -218,4 +185,3 @@ uv "ruff"
 uv "ty"
 npm "cf"
 npm "pnpm"
-npm "wrangler"
