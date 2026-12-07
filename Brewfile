@@ -5,7 +5,6 @@ tap "hashicorp/tap"
 tap "modem-dev/tap"
 tap "nats-io/nats-tools"
 tap "s2-streamstore/s2"
-tap "seatedro/glimpse"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # Bourne-Again SHell, a UNIX command interpreter

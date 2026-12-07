@@ -87,7 +87,6 @@ LINKS=(
 	"$HOME/.config/k9s:k9s"
 	"$HOME/.config/neofetch:neofetch"
 	"$HOME/.config/nvim:nvim"
-	"$HOME/.config/thefuck:thefuck"
 	"$HOME/.config/opencode:opencode"
 )
 for entry in "${LINKS[@]}"; do
