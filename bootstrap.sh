@@ -80,6 +80,7 @@ LINKS=(
 	"$HOME/.config/atuin:atuin"
 	"$HOME/.config/bottom:bottom"
 	"$HOME/.config/direnv:direnv"
+	"$HOME/.config/fastfetch:fastfetch"
 	"$HOME/.config/fish:fish"
 	"$HOME/.config/ghostty:ghostty"
 	"$HOME/.config/htop:htop"
