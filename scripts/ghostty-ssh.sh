@@ -2,8 +2,8 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-#/ Usage: ./execute_tic.sh [--interactive | --all | --host <host>] [--exclude <host1> <host2> ...]
-#/ Description: Executes infocmp -x | ssh YOUR-SERVER -- tic -x - for specified SSH hosts.
+#/ Usage: ./ghostty-ssh.sh [--interactive | --all | --host <host>] [--exclude <host1> <host2> ...]
+#/ Description: Syncs local terminfo to SSH hosts: infocmp -x | ssh HOST -- tic -x -.
 #/ Examples:
 #/   ./execute_tic.sh --interactive
 #/   ./execute_tic.sh --all
