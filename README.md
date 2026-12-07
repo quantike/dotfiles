@@ -52,7 +52,7 @@ macOS only: the script and configs assume Homebrew paths and macOS tooling.
 
 ## Manual installs (no brew cask)
 
-- [Rex](https://rex.superlogical.app): terminal; config tracked in `rex/`
+- [Rex](https://www.superlogical.com/rex): terminal; config tracked in `rex/`
 - atuin and uv are installed by the bootstrap script itself
 
 ## Neovim
