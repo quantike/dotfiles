@@ -46,8 +46,14 @@ link() {
 # Homebrew
 step "Homebrew"
 if ! command -v brew >/dev/null 2>&1; then
+	if [ -n "$DRY_RUN" ]; then
+		echo "    [dry-run] Homebrew is not installed; the real run installs it, then"
+		echo "    [dry-run] continues with Brewfile, fish, Fisher, atuin, and uv setup"
+		echo "Dry run complete; no changes were made."
+		exit 0
+	fi
 	echo "    installing Homebrew…"
-	run /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
 BREW_BIN="$(command -v brew || true)"
@@ -123,27 +129,34 @@ run "$BREW_BIN" bundle --file "$DOTFILES_DIR/Brewfile"
 step "fish shell"
 FISH_BIN="$("$BREW_BIN" --prefix)/bin/fish"
 if [ ! -x "$FISH_BIN" ]; then
-	echo "‼️ Error: fish not found at $FISH_BIN; did the Brewfile install run?"
-	exit 1
+	if [ -n "$DRY_RUN" ]; then
+		echo "    [dry-run] fish is not installed yet; the Brewfile step would install"
+		echo "    [dry-run] it, then /etc/shells, chsh, and Fisher setup would run"
+	else
+		echo "‼️ Error: fish not found at $FISH_BIN; did the Brewfile install run?"
+		exit 1
+	fi
 fi
 
-if ! grep -qxF "$FISH_BIN" /etc/shells; then
-	echo "    adding $FISH_BIN to /etc/shells (sudo may ask for your password)"
-	echo "$FISH_BIN" | run sudo tee -a /etc/shells >/dev/null
-fi
+if [ -x "$FISH_BIN" ]; then
+	if ! grep -qxF "$FISH_BIN" /etc/shells; then
+		echo "    adding $FISH_BIN to /etc/shells (sudo may ask for your password)"
+		echo "$FISH_BIN" | run sudo tee -a /etc/shells >/dev/null
+	fi
 
-if [ "${SHELL:-}" != "$FISH_BIN" ]; then
-	echo "    setting fish as the default login shell (asks for your password)"
-	run chsh -s "$FISH_BIN"
-fi
+	if [ "${SHELL:-}" != "$FISH_BIN" ]; then
+		echo "    setting fish as the default login shell (asks for your password)"
+		run chsh -s "$FISH_BIN"
+	fi
 
-# Fisher plugins
-step "Fisher plugins"
-if ! "$FISH_BIN" -c "functions -q fisher" 2>/dev/null; then
-	echo "    installing Fisher…"
-	curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | run "$FISH_BIN"
+	# Fisher plugins
+	step "Fisher plugins"
+	if ! "$FISH_BIN" -c "functions -q fisher" 2>/dev/null; then
+		echo "    installing Fisher…"
+		curl -sfL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | run "$FISH_BIN"
+	fi
+	run "$FISH_BIN" -c "fisher install jorgebucaran/fisher jhillyerd/plugin-git"
 fi
-run "$FISH_BIN" -c "fisher install jorgebucaran/fisher jhillyerd/plugin-git"
 
 # Manual installers that do not come from brew
 step "Atuin (shell history)"
