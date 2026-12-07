@@ -2,8 +2,14 @@
 # Symlinked into ~/.config/fish by bootstrap.sh
 
 # Homebrew (login shells; terminals start login shells by default)
+# Absolute paths: a fresh login tty starts with the bare system PATH, so the
+# brew command itself is not resolvable yet.
 if status is-login
-    brew shellenv | source
+    if test -x /opt/homebrew/bin/brew
+        /opt/homebrew/bin/brew shellenv | source
+    else if test -x /usr/local/bin/brew
+        /usr/local/bin/brew shellenv | source
+    end
 end
 
 # Environment
