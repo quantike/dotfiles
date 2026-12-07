@@ -144,8 +144,6 @@ cask "font-fira-mono-nerd-font"
 cask "anomalyco/tap/hex", trusted: true
 # GPU-based terminal emulator
 cask "kitty"
-# Minimal installer for conda specific to conda-forge
-cask "miniforge"
 # AI coding agent desktop client
 cask "opencode-desktop"
 # Replacement for Docker Desktop
