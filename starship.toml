@@ -7,8 +7,8 @@ add_newline = false
 format = "$username$directory$git_branch$git_status$custom$character"
 
 [character]
-success_symbol = "[λ](bold #fe8019) "
-error_symbol = "[λ](bold #cc241d) "
+success_symbol = "[λ](bold #fe8019)"
+error_symbol = "[λ](bold #cc241d)"
 
 [username]
 show_always = true
