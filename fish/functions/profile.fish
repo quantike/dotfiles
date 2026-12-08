@@ -28,23 +28,20 @@ function profile --description "Switch AWS profile and log in via SSO"
         end
     end
 
+    set -l active_profile "$AWS_PROFILE"
+    if test -z "$active_profile"
+        set active_profile dev
+    end
+
     if test "$do_relogin" = 1
-        if test -z "$AWS_PROFILE"
-            echo "No active AWS profile to re-login to"
-            return 1
-        end
-        echo "Logging in to AWS SSO for profile: $AWS_PROFILE"
-        aws sso login --profile "$AWS_PROFILE"
+        echo "Logging in to AWS SSO for profile: $active_profile"
+        aws sso login --profile "$active_profile"
         return 0
     end
 
     if test "$do_logout" = 1
-        if test -z "$AWS_PROFILE"
-            echo "No active AWS profile to log out from"
-            return 1
-        end
-        echo "Logging out of AWS SSO for profile: $AWS_PROFILE"
-        aws sso logout --profile "$AWS_PROFILE"
+        echo "Logging out of AWS SSO for profile: $active_profile"
+        aws sso logout --profile "$active_profile"
         set -e AWS_PROFILE
         set -e ENV_NAME
         echo "Unset AWS_PROFILE and ENV_NAME"
@@ -59,18 +56,26 @@ function profile --description "Switch AWS profile and log in via SSO"
     end
 
     # pick a profile via fzf
-    set -l choice (aws configure list-profiles | sort | fzf --prompt "Choose active AWS profile:")
+    set -l choice (
+        aws configure list-profiles | sort | fzf \
+            --height=~13 \
+            --layout=reverse \
+            --border=rounded \
+            --info=hidden \
+            --color="bg:-1,bg+:-1,gutter:-1" \
+            --prompt="AWS profile> "
+    )
     or return 0
 
     if test -z "$choice"
-        set choice default
+        set choice dev
     end
     set -gx AWS_PROFILE "$choice"
 
     # propagate any custom env_name
-    set -l env_name (aws configure get env_name --profile "$AWS_PROFILE")
+    set -l env_name (aws configure get env_name --profile "$choice")
     if test -z "$env_name"
-        echo "Warning: no env_name configured for profile '$AWS_PROFILE', ENV_NAME will be unset"
+        echo "Warning: no env_name configured for profile '$choice', ENV_NAME will be unset"
         set -e ENV_NAME
     else
         set -gx ENV_NAME "$env_name"
@@ -78,15 +83,15 @@ function profile --description "Switch AWS profile and log in via SSO"
 
     # skip login if requested
     if test "$no_login" = 1
-        echo "Skipping SSO login for profile: $AWS_PROFILE"
+        echo "Skipping SSO login for profile: $choice"
         return 0
     end
 
     # check whether credentials are still valid
-    if aws sts get-caller-identity --profile "$AWS_PROFILE" >/dev/null 2>&1
-        echo "AWS credentials valid for profile: $AWS_PROFILE"
+    if aws sts get-caller-identity --profile "$choice" >/dev/null 2>&1
+        echo "AWS credentials valid for profile: $choice"
     else
-        echo "Logging in to AWS SSO for profile: $AWS_PROFILE"
-        aws sso login --profile "$AWS_PROFILE"
+        echo "Logging in to AWS SSO for profile: $choice"
+        aws sso login --profile "$choice"
     end
 end

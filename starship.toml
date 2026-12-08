@@ -4,7 +4,7 @@
 
 add_newline = false
 
-format = "$username$directory$git_branch$git_status$custom$character"
+format = "$username$directory$git_branch$git_status$aws$custom$character"
 
 [character]
 success_symbol = "[λ](bold #fe8019)"
@@ -50,12 +50,15 @@ when = "test -n \"$VIRTUAL_ENV\""
 format = "with [$output](#fb4934) "
 shell = ["sh"]
 
-# Active AWS environment, replaces the old aws_env_prompt function
+# Active AWS profile, region, and temporary credential duration
 [aws]
-disabled = true
+disabled = false
+symbol = "☁️ "
+style = "#fabd2f"
 
-[custom.env_name]
-command = "echo \"$ENV_NAME\""
-when = "test -n \"$ENV_NAME\""
-format = "as [$output](#d7005f) "
-shell = ["sh"]
+[aws.profile_aliases]
+developers-get-real-labs = "grl"
+admins-mleng = "mleng"
+admins-minimal-stage = "stage"
+ro-research = "research"
+ro-prod = "prod"

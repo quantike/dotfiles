@@ -18,6 +18,11 @@ set -gx BUN_INSTALL "$HOME/.bun"
 set -gx OPENCODE_ENABLE_EXA 1
 set -gx OPENCODE_EXPERIMENTAL_LSP_TOOL true
 
+if test -z "$AWS_PROFILE"
+    set -gx AWS_PROFILE dev
+    set -gx ENV_NAME dev
+end
+
 # fzf colors (Gruvbox, matching Ghostty)
 set -gx FZF_DEFAULT_OPTS '
   --color fg:#ebdbb2,bg:#282828,hl:#fabd2f,fg+:#ebdbb2,bg+:#3c3836,hl+:#fabd2f
