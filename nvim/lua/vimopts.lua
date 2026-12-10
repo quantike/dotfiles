@@ -36,6 +36,9 @@ vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "120"
 
+-- Neovim's builtin detection maps *.env -> sh, which pulls in bashls and shfmt-on-save
+vim.filetype.add({ extension = { env = "dosini" } })
+
 -- lsp setup
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition)
 vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references)
