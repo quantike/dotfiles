@@ -4,3 +4,8 @@
 .env
 atuin-receipt.json
 fish/fish_variables
+
+# Symlinks into OrbStack.app, created by OrbStack
+fish/completions/docker.fish
+fish/completions/kubectl.fish
+fish/completions/orbctl.fish
