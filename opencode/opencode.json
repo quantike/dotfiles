@@ -35,7 +35,13 @@
   "websearch": {
     "provider": "random"
   },
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": { "tokens": 48000 }
+  },
   "experimental": {
-    "background_compaction": true
+    "background_compaction": true,
+    "subagent_depth": 2
   }
 }
