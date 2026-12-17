@@ -16,8 +16,12 @@ brew "bottom"
 brew "cargo-deny"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
+# Detect and remove unused dependencies from `Cargo.toml` in Rust projects
+brew "cargo-shear"
 # Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
 brew "clang-format"
+# Cross-platform make
+brew "cmake"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # Diff that understands syntax
@@ -70,6 +74,8 @@ brew "libmagic"
 brew "loc"
 # Mac App Store command-line interface
 brew "mas"
+# Fast and user friendly build system
+brew "meson"
 # Sign files & verify signatures. Works with signify in OpenBSD
 brew "minisign"
 # Media player based on MPlayer and mplayer2
@@ -96,6 +102,8 @@ brew "ripgrep"
 brew "scc"
 # Autoformat shell script source code
 brew "shfmt"
+# Work with remote images registries
+brew "skopeo"
 # SQL linter and auto-formatter for Humans
 brew "sqlfluff"
 # Cross-shell prompt for astronauts
@@ -104,6 +112,8 @@ brew "starship"
 brew "thefuck"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Source code spell checker
+brew "typos-cli"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Command-line client for WebSockets
