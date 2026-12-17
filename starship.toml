@@ -4,7 +4,7 @@
 
 add_newline = false
 
-format = "$username$directory$git_branch$git_status$aws$custom$character"
+format = "$username$directory$git_branch$git_status${custom.aws}$custom$character"
 
 [character]
 success_symbol = "[λ](bold #fe8019)"
@@ -62,3 +62,10 @@ admins-mleng = "mleng"
 admins-minimal-stage = "stage"
 ro-research = "research"
 ro-prod = "prod"
+
+# Show AWS SSO profiles only while their temporary credentials are valid
+[custom.aws]
+command = "starship module aws | grep -E ' \\[[0-9]' || true"
+when = "test -n \"$AWS_PROFILE\""
+format = "$output"
+shell = ["sh"]
