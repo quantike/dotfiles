@@ -4,8 +4,14 @@ tap "bufbuild/buf"
 tap "hashicorp/tap", trusted: true
 tap "nats-io/nats-tools", trusted: true
 tap "s2-streamstore/s2"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
+# Automatic configure script builder
+brew "autoconf"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -68,8 +74,12 @@ brew "jq"
 brew "just"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
+# FAST Kubernetes manifests validator, with support for Custom Resources!
+brew "kubeconform"
 # Implementation of the file(1) command
 brew "libmagic"
+# Generic library support script
+brew "libtool"
 # Count lines of code quickly
 brew "loc"
 # Mac App Store command-line interface
@@ -87,7 +97,7 @@ brew "neovim"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Object-relational database system
-brew "postgresql@16", restart_service: :changed, link: true
+brew "postgresql@16", link: true
 # Fast Git hook manager written in Rust, drop-in alternative to pre-commit
 brew "prek"
 # Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
@@ -135,7 +145,7 @@ brew "bufbuild/buf/buf", trusted: true
 # Packer
 brew "hashicorp/tap/packer", trusted: true
 # Terraform
-brew "hashicorp/tap/terraform"
+brew "hashicorp/tap/terraform", trusted: true
 # NATS utility
 brew "nats-io/nats-tools/nats"
 # CLI for S2
@@ -181,6 +191,8 @@ cargo "reporeport"
 cargo "sqlx-cli"
 cargo "tansu"
 cargo "ulid-cli"
+cargo "wasm-pack"
+cargo "worker-build"
 cargo "zellij"
 cargo "zoxide"
 uv "absurdctl"
