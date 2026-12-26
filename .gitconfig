@@ -22,9 +22,6 @@
     excludesfile = ~/.gitignore
 	pager = hunk pager
 
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-
 [diff]
     external = difft
 
@@ -36,6 +33,10 @@
 	helper = !gh auth git-credential
 
 # Per-machine identity, symlinked by bootstrap.sh to gitconfig-work or
-# gitconfig-personal. Kept last so identity settings load after everything else.
+# gitconfig-personal. It must load before the URL rewrite below so a
+# per-directory includeIf can override which GitHub SSH key is used.
 [include]
 	path = ~/.gitconfig.identity
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/

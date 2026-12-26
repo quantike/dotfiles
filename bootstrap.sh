@@ -82,6 +82,7 @@ fi
 step "Linking configs"
 LINKS=(
 	"$HOME/.gitconfig:.gitconfig"
+	"$HOME/.cargo/config.toml:cargo/config.toml"
 	"$HOME/.config/starship.toml:starship.toml"
 	"$HOME/.config/atuin:atuin"
 	"$HOME/.config/bottom:bottom"

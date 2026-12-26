@@ -5,3 +5,7 @@
 # Local CI runner checkout, work machines only
 [safe]
 	directory = ~/.runner-work/perfect/perfect
+
+# Personal repos under ~/Developer/Personal commit as quantike and clone via the quantike SSH key.
+[includeIf "gitdir:~/Developer/Personal/"]
+	path = ~/.dotfiles/gitconfig-personal-dir

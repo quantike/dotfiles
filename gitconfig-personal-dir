@@ -1,0 +1,8 @@
+# Personal-repo identity and SSH key rewrite, applied only below
+# ~/Developer/Personal via the includeIf in gitconfig-work.
+[include]
+	path = ~/.dotfiles/gitconfig-personal
+
+[url "git@github-quantike:"]
+	insteadOf = git@github.com:
+	insteadOf = https://github.com/
