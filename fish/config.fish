@@ -47,6 +47,7 @@ fish_add_path "$HOME/.local/bin" "$HOME/.cargo/bin" "$BUN_INSTALL/bin"
 fish_add_path "/opt/homebrew/opt/postgresql@16/bin"
 fish_add_path "$HOME/.duckdb/cli/latest"
 fish_add_path "$HOME/.perfect/bin"
+fish_add_path "$HOME/.blood/bin"
 
 if status is-interactive
     # fzf key bindings: Ctrl-R history, Ctrl-T files, Alt-C directories
