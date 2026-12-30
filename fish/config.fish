@@ -18,10 +18,23 @@ set -gx BUN_INSTALL "$HOME/.bun"
 set -gx OPENCODE_ENABLE_EXA 1
 set -gx OPENCODE_EXPERIMENTAL_LSP_TOOL true
 
-if test -z "$AWS_PROFILE"
-    set -gx AWS_PROFILE dev
-    set -gx ENV_NAME dev
+function __aws_personal_refresh --on-variable PWD
+    if test "$PWD" = "$HOME/Developer/Personal"; or string match -q -- "$HOME/Developer/Personal/*" "$PWD"
+        if test "$AWS_CONFIG_FILE" != "$HOME/.aws/config.personal"
+            set -gx AWS_PROFILE personal
+            set -gx AWS_CONFIG_FILE "$HOME/.aws/config.personal"
+        end
+    else if test "$AWS_CONFIG_FILE" = "$HOME/.aws/config.personal"
+        set -gx AWS_PROFILE dev
+        set -gx ENV_NAME dev
+        set -e AWS_CONFIG_FILE
+    else if test -z "$AWS_PROFILE"
+        set -gx AWS_PROFILE dev
+        set -gx ENV_NAME dev
+    end
 end
+
+__aws_personal_refresh
 
 # fzf colors (Gruvbox, matching Ghostty)
 set -gx FZF_DEFAULT_OPTS '
