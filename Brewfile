@@ -108,6 +108,8 @@ brew "protobuf"
 brew "pv"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# CLI sampling profiler
+brew "samply"
 # Fast and accurate code counter with complexity and COCOMO estimates
 brew "scc"
 # Autoformat shell script source code
@@ -181,6 +183,8 @@ go "github.com/google/yamlfmt/cmd/yamlfmt"
 cargo "bottom"
 cargo "cargo-audit"
 cargo "cargo-deny"
+cargo "cargo-fuzz"
+cargo "cargo-llvm-cov"
 cargo "cargo-machete"
 cargo "cargo-msrv"
 cargo "cargo-tarpaulin"
